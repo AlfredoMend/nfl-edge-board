@@ -20,7 +20,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA, SITE = ROOT / "data", ROOT / "site" / "data"
 PICK_LOG = DATA / "pick_log.csv"
-PROP_LOG = DATA / "kalshi_props_log.csv"
+PROP_LOG = DATA / "kalshi_props_log.csv.gz"
 MIN_EDGE = 0.05
 TAKER_FEE = 0.07
 RECORD_START = "2026-10-13T00:28"   # first run with the current prop model and visible edges

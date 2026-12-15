@@ -182,8 +182,8 @@ def main():
         log = df.assign(snapshot_utc=now)[["snapshot_utc", "game_id", "ticker", "player_id", "player", "team", "stat",
                                            "line", "contract", "protected", "model_p", "yes_bid", "yes_ask", "no_ask",
                                            "best_side", "best_ev", "wide"]]
-        hp = ROOT / "data" / "kalshi_props_log.csv"
-        log.to_csv(hp, mode="a", header=not hp.exists(), index=False)
+        hp = ROOT / "data" / "kalshi_props_log.csv.gz"   # gzipped: the plain CSV outgrew GitHub's 100 MB limit
+        log.to_csv(hp, mode="a", header=not hp.exists(), index=False, compression="gzip")
     payload = {"updated": now, "markets_seen": seen, "priced": int(len(df)), "min_edge": MIN_EDGE,
                "markets": df.to_dict(orient="records") if len(df) else []}
     (ROOT / "site" / "data" / "kalshi_props.json").write_text(json.dumps(payload, default=str))
